@@ -1,6 +1,6 @@
 # Dockside Digital website
 
-The marketing site at https://dockside.digital. React and Vite, hosted on Cloudflare as static files. There is no server, database or secrets.
+The marketing site at https://docksidedigital.ca. React and Vite, hosted on Cloudflare as static files. There is no server, database or secrets.
 
 ## Commands
 

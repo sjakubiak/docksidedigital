@@ -2,19 +2,19 @@
 <!-- NOTE: Update lastmod dates when deploying changes to pages -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://dockside.digital/</loc>
+    <loc>https://docksidedigital.ca/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dockside.digital/privacy</loc>
+    <loc>https://docksidedigital.ca/privacy</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://dockside.digital/terms</loc>
+    <loc>https://docksidedigital.ca/terms</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

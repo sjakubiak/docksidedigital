@@ -7,10 +7,15 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Zap, Globe, Rocket, Coffee, Dumbbell, Wrench, Briefcase, Store, ShoppingBag, Sparkles, MessageSquare, Bot, BrainCircuit } from "lucide-react";
-import { useLocation } from "wouter";
+import { useEffect } from "react";
+import { CONTACT_EMAIL, mailto } from "@/lib/contact";
 
 export default function Home() {
-  const [, setLocation] = useLocation();
+  // The page renders after load, so the browser can't jump to /#contact by itself.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   const services = [
     {
@@ -291,12 +296,10 @@ export default function Home() {
                   The mockup is a non-functional design concept. Website coding, extra pages, hosting, and launch are quoted separately.
                 </p>
               </div>
-              <Button
-                size="lg"
-                onClick={() => setLocation("/intake")}
-                data-testid="button-request-free-website-session"
-              >
-                Request a Free Session
+              <Button size="lg" asChild>
+                <a href={mailto("Free session request")} data-testid="button-request-free-website-session">
+                  Request a Free Session
+                </a>
               </Button>
             </CardContent>
           </Card>
@@ -342,25 +345,22 @@ export default function Home() {
             Ready to Get Started?
           </h2>
           <p className="text-lg md:text-xl mb-8 opacity-90">
-            Take the first step toward your new website or web app.
+            Email us a few lines about your business and what you need, and we&apos;ll take it from there.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              variant="secondary"
-              onClick={() => setLocation("/intake")}
-              data-testid="button-contact-intake"
-            >
-              Take the Intake Questionnaire
+            <Button size="lg" variant="secondary" asChild>
+              <a href={mailto("New project inquiry")} data-testid="button-contact-email">
+                Email Us
+              </a>
             </Button>
           </div>
           <div className="mt-8">
             <a
-              href="mailto:sjakubiak@gmail.com"
+              href={mailto()}
               className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
               data-testid="link-contact-email"
             >
-              Or email us directly at sjakubiak@gmail.com
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>

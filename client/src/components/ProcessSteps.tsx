@@ -1,4 +1,4 @@
-import { FileText, Phone, FileCheck, Code, Monitor, Rocket, Shield, LucideIcon } from "lucide-react";
+import { Mail, Phone, FileCheck, Code, Monitor, Rocket, Shield, LucideIcon } from "lucide-react";
 
 interface Step {
   number: number;
@@ -10,9 +10,9 @@ interface Step {
 const steps: Step[] = [
   {
     number: 1,
-    icon: FileText,
-    title: "Intake",
-    description: "Fill out our quick questionnaire to tell us about your project and goals."
+    icon: Mail,
+    title: "Say Hello",
+    description: "Email us a few lines about your project and goals."
   },
   {
     number: 2,

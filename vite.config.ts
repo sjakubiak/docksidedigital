@@ -1,38 +1,24 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+
+// Public ID (it is visible in the page source). Override with META_PIXEL_ID.
+const DEFAULT_META_PIXEL_ID = "954887197378733";
 
 export default defineConfig({
   plugins: [
     {
       name: "meta-pixel-id",
       transformIndexHtml(html) {
-        const pixelId = process.env.META_PIXEL_ID?.trim();
-        if (!pixelId) {
-          throw new Error("META_PIXEL_ID must be set to build or serve the website.");
-        }
+        const pixelId = process.env.META_PIXEL_ID?.trim() || DEFAULT_META_PIXEL_ID;
         return html.replaceAll("__META_PIXEL_ID__", pixelId);
       },
     },
     react(),
-    runtimeErrorOverlay(),
-    ...(process.env.NODE_ENV !== "production" &&
-    process.env.REPL_ID !== undefined
-      ? [
-          await import("@replit/vite-plugin-cartographer").then((m) =>
-            m.cartographer(),
-          ),
-          await import("@replit/vite-plugin-dev-banner").then((m) =>
-            m.devBanner(),
-          ),
-        ]
-      : []),
   ],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
-      "@shared": path.resolve(import.meta.dirname, "shared"),
       "@assets": path.resolve(import.meta.dirname, "attached_assets"),
     },
   },

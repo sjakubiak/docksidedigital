@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
+import { mailto } from "@/lib/contact";
 import logo from "@assets/dockside-logo.png";
 
 export default function Navigation() {
@@ -75,18 +76,9 @@ export default function Navigation() {
             >
               Experience
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => setLocation("/intake")}
-              data-testid="button-intake"
-            >
-              Intake Form
+            <Button variant="outline" asChild>
+              <a href={mailto("New project inquiry")} data-testid="button-email">Email Us</a>
             </Button>
-            {/* Temporarily disabled until Stripe integration is built
-            <Button onClick={() => setLocation("/order")} data-testid="button-order">
-              Place Order
-            </Button>
-            */}
           </div>
 
           <Sheet>
@@ -121,18 +113,9 @@ export default function Navigation() {
                   >
                     Experience
                   </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => setLocation("/intake")}
-                    data-testid="button-mobile-intake"
-                  >
-                    Intake Form
-                  </Button>
-                  {/* Temporarily disabled until Stripe integration is built
-                  <Button onClick={() => setLocation("/order")} data-testid="button-mobile-order">
-                    Place Order
-                  </Button>
-                  */}
+                  <Button variant="outline" asChild>
+              <a href={mailto("New project inquiry")} data-testid="button-mobile-email">Email Us</a>
+            </Button>
                 </div>
               </div>
             </SheetContent>

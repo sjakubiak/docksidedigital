@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Code2, Database, Layout, Server, Zap, Shield, Sparkles } from "lucide-react";
+import { mailto } from "@/lib/contact";
 import logo from "@assets/dockside-logo.png";
 
 export default function Experience() {
@@ -198,16 +199,9 @@ export default function Experience() {
               Let's discuss your project and see how I can help.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/intake">
-                <Button size="lg" data-testid="button-intake">
-                  Take the Intake Questionnaire
-                </Button>
-              </Link>
-              <Link href="/order">
-                <Button size="lg" variant="outline" data-testid="button-order">
-                  Place an Order
-                </Button>
-              </Link>
+              <Button size="lg" asChild>
+                <a href={mailto("New project inquiry")} data-testid="button-email">Email Me</a>
+              </Button>
             </div>
           </section>
         </div>

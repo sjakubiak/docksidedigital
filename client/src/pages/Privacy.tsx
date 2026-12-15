@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { CONTACT_EMAIL, mailto } from "@/lib/contact";
 import logo from "@assets/dockside-logo.png";
 
 export default function Privacy() {
@@ -18,7 +19,7 @@ export default function Privacy() {
 
         <article className="prose prose-slate dark:prose-invert max-w-none">
           <h1>Privacy Policy</h1>
-          <p className="text-muted-foreground">Last updated: November 2025</p>
+          <p className="text-muted-foreground">Last updated: December 2026</p>
 
           <h2>Introduction</h2>
           <p>
@@ -31,8 +32,7 @@ export default function Privacy() {
             We may collect personal information that you voluntarily provide to us when you:
           </p>
           <ul>
-            <li>Fill out our intake questionnaire</li>
-            <li>Place an order for our services</li>
+            <li>Hire us for a project</li>
             <li>Contact us via email or phone</li>
             <li>Subscribe to our newsletter or updates</li>
           </ul>
@@ -121,7 +121,7 @@ export default function Privacy() {
             If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact us at:
           </p>
           <p>
-            Email: <a href="mailto:sjakubiak@gmail.com">sjakubiak@gmail.com</a><br />
+            Email: <a href={mailto()}>{CONTACT_EMAIL}</a><br />
             Location: Halifax, Nova Scotia, Canada
           </p>
         </article>

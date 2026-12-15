@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Mail } from "lucide-react";
+import { CONTACT_EMAIL, mailto } from "@/lib/contact";
 import logo from "@assets/dockside-logo.png";
 
 export default function Footer() {
@@ -44,18 +45,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/intake" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover-elevate px-2 py-1 rounded-md inline-block" data-testid="link-footer-intake">
-                  Intake Form
-                </Link>
-              </li>
-              {/* Temporarily disabled until Stripe integration is built
-              <li>
-                <Link href="/order" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover-elevate px-2 py-1 rounded-md inline-block" data-testid="link-footer-order">
-                  Place Order
-                </Link>
-              </li>
-              */}
-              <li>
                 <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover-elevate px-2 py-1 rounded-md inline-block" data-testid="link-footer-privacy">
                   Privacy
                 </Link>
@@ -71,12 +60,12 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
             <a
-              href="mailto:sjakubiak@gmail.com"
+              href={mailto()}
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors hover-elevate px-2 py-1 rounded-md inline-flex"
               data-testid="link-email"
             >
               <Mail className="h-4 w-4" />
-              sjakubiak@gmail.com
+              {CONTACT_EMAIL}
             </a>
             <p className="text-sm text-muted-foreground mt-4">
               Halifax, Nova Scotia
